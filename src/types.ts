@@ -1,0 +1,80 @@
+export type ScanType = 'message' | 'screenshot' | 'link';
+
+export type RiskLevel = 'safe' | 'caution' | 'high_risk';
+
+export type SeverityLevel = 'high' | 'medium' | 'low';
+
+export interface WarningSignal {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  severity: SeverityLevel;
+  icon: string;
+  defenseTip: string;
+  prevalence?: string;
+  technicalTell?: string;
+}
+
+export interface DeceptiveTrigger {
+  phrase: string;
+  tactic: string;
+  explanation: string;
+  severity?: SeverityLevel;
+}
+
+export interface ScanResult {
+  id: string;
+  title: string;
+  riskScore: number;
+  riskLevel: RiskLevel;
+  verdict: string;
+  confidence: 'High' | 'Moderate' | 'Low';
+  summary: string;
+  originalContent: string;
+  analyzedAt: string;
+  type: ScanType;
+  warningSignals: WarningSignal[];
+  deceptiveTriggers: DeceptiveTrigger[];
+  recommendedActions: string[];
+  screenshotUrl?: string;
+}
+
+export interface HighlightDetail {
+  id: string;
+  key: string;
+  title: string;
+  desc: string;
+  defense: string;
+  icon: string;
+  color: string;
+  iconColor: string;
+  prevalence: string;
+  tag: string;
+}
+
+export interface LearningModule {
+  id: string;
+  moduleNumber: number;
+  totalModules: number;
+  title: string;
+  subtitle: string;
+  senderName: string;
+  senderAddress: string;
+  senderWarning?: string;
+  flagsFoundCount: number;
+  flags: Record<string, HighlightDetail>;
+  paragraphs: Array<{
+    text: string;
+    highlights?: Array<{
+      key: string;
+      phrase: string;
+      iconName?: string;
+      styleClass: string;
+    }>;
+  }>;
+  actionButtonText?: string;
+  actionButtonUrl?: string;
+  footerSignoff?: string;
+  referenceId?: string;
+}
