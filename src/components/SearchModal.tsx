@@ -62,21 +62,21 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start justify-center pt-20 px-4">
-      <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-[#c5c6cd] overflow-hidden animate-in fade-in zoom-in-95">
+      <div className="bg-white dark:bg-[#111928] rounded-3xl max-w-2xl w-full shadow-2xl border border-[#c5c6cd] dark:border-slate-800 overflow-hidden animate-in fade-in zoom-in-95">
         {/* Search Input Bar */}
-        <div className="p-4 border-b border-[#c5c6cd] flex items-center gap-3">
-          <Search className="w-5 h-5 text-[#44474d]" />
+        <div className="p-4 border-b border-[#c5c6cd] dark:border-slate-800 flex items-center gap-3">
+          <Search className="w-5 h-5 text-[#44474d] dark:text-slate-400" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search scans, threats, tactics, or learning guides..."
-            className="flex-grow text-base text-[#111c2d] placeholder:text-[#44474d]/60 focus:outline-none"
+            className="flex-grow text-base text-[#111c2d] dark:text-white placeholder:text-[#44474d]/60 dark:placeholder:text-slate-500 focus:outline-none bg-transparent"
           />
           <button
             onClick={onClose}
-            className="p-1 text-[#44474d] hover:text-[#111c2d] rounded-md hover:bg-[#f0f3ff]"
+            className="p-1 text-[#44474d] dark:text-slate-400 hover:text-[#111c2d] dark:hover:text-white rounded-md hover:bg-[#f0f3ff] dark:hover:bg-slate-800 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -87,7 +87,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           {/* Quick Actions */}
           {!q && (
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#44474d] px-2 block mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#44474d] dark:text-slate-400 px-2 block mb-2">
                 Quick Shortcuts
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -96,13 +96,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     onClose();
                     onNavigateToScan();
                   }}
-                  className="p-3 bg-[#f0f3ff] hover:bg-[#dee8ff] rounded-xl text-left text-xs font-semibold text-[#111c2d] flex items-center justify-between transition-colors"
+                  className="p-3 bg-[#f0f3ff] dark:bg-[#0c1220] hover:bg-[#dee8ff] dark:hover:bg-slate-800 rounded-xl text-left text-xs font-semibold text-[#111c2d] dark:text-slate-200 flex items-center justify-between transition-colors border border-transparent dark:border-slate-800 cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
-                    <ShieldAlert className="w-4 h-4 text-[#4b41e1]" /> New Live
+                    <ShieldAlert className="w-4 h-4 text-[#4b41e1] dark:text-[#818cf8]" /> New Live
                     Scan
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#44474d]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#44474d] dark:text-slate-400" />
                 </button>
 
                 <button
@@ -110,13 +110,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     onClose();
                     onSelectModule(1);
                   }}
-                  className="p-3 bg-[#f0f3ff] hover:bg-[#dee8ff] rounded-xl text-left text-xs font-semibold text-[#111c2d] flex items-center justify-between transition-colors"
+                  className="p-3 bg-[#f0f3ff] dark:bg-[#0c1220] hover:bg-[#dee8ff] dark:hover:bg-slate-800 rounded-xl text-left text-xs font-semibold text-[#111c2d] dark:text-slate-200 flex items-center justify-between transition-colors border border-transparent dark:border-slate-800 cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-[#4b41e1]" /> Deconstruct
+                    <BookOpen className="w-4 h-4 text-[#4b41e1] dark:text-[#818cf8]" /> Deconstruct
                     PayPal Phish
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#44474d]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#44474d] dark:text-slate-400" />
                 </button>
               </div>
             </div>
@@ -125,7 +125,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           {/* Past Scan Results */}
           {matchingScans.length > 0 && (
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#44474d] px-2 block mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#44474d] dark:text-slate-400 px-2 block mb-2">
                 Past Scans ({matchingScans.length})
               </span>
               <div className="space-y-1.5">
@@ -136,20 +136,20 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                       onClose();
                       onSelectScan(scan);
                     }}
-                    className="w-full p-3 hover:bg-[#f0f3ff] rounded-xl text-left flex items-center justify-between transition-colors group"
+                    className="w-full p-3 hover:bg-[#f0f3ff] dark:hover:bg-slate-800/60 rounded-xl text-left flex items-center justify-between transition-colors group cursor-pointer"
                   >
                     <div className="flex items-center gap-3">
-                      <History className="w-4 h-4 text-[#44474d]" />
+                      <History className="w-4 h-4 text-[#44474d] dark:text-slate-400" />
                       <div>
-                        <p className="text-xs font-bold text-[#111c2d]">
+                        <p className="text-xs font-bold text-[#111c2d] dark:text-white">
                           {scan.title}
                         </p>
-                        <p className="text-[11px] text-[#44474d] truncate max-w-md">
+                        <p className="text-[11px] text-[#44474d] dark:text-slate-400 truncate max-w-md">
                           {scan.originalContent}
                         </p>
                       </div>
                     </div>
-                    <span className="text-xs font-semibold text-[#4b41e1] group-hover:underline">
+                    <span className="text-xs font-semibold text-[#4b41e1] dark:text-[#818cf8] group-hover:underline">
                       View
                     </span>
                   </button>
@@ -160,7 +160,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
           {/* Learning Guides */}
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#44474d] px-2 block mb-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#44474d] dark:text-slate-400 px-2 block mb-2">
               Learning Modules
             </span>
             <div className="space-y-1.5">
@@ -171,20 +171,20 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     onClose();
                     onSelectModule(idx);
                   }}
-                  className="w-full p-3 hover:bg-[#f0f3ff] rounded-xl text-left flex items-center justify-between transition-colors group"
+                  className="w-full p-3 hover:bg-[#f0f3ff] dark:hover:bg-slate-800/60 rounded-xl text-left flex items-center justify-between transition-colors group cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <BookOpen className="w-4 h-4 text-[#4b41e1]" />
+                    <BookOpen className="w-4 h-4 text-[#4b41e1] dark:text-[#818cf8]" />
                     <div>
-                      <p className="text-xs font-bold text-[#111c2d]">
+                      <p className="text-xs font-bold text-[#111c2d] dark:text-white">
                         Module {module.moduleNumber}: {module.title}
                       </p>
-                      <p className="text-[11px] text-[#44474d] truncate max-w-md">
+                      <p className="text-[11px] text-[#44474d] dark:text-slate-400 truncate max-w-md">
                         {module.subtitle}
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-[#4b41e1] group-hover:underline">
+                  <span className="text-xs font-semibold text-[#4b41e1] dark:text-[#818cf8] group-hover:underline">
                     Study
                   </span>
                 </button>
@@ -194,7 +194,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-[#f0f3ff] border-t border-[#c5c6cd] flex items-center justify-between text-[11px] text-[#44474d]">
+        <div className="p-3 bg-[#f0f3ff] dark:bg-[#0c1220] border-t border-[#c5c6cd] dark:border-slate-800 flex items-center justify-between text-[11px] text-[#44474d] dark:text-slate-400">
           <span>Tip: Press ESC to close</span>
           <span>TrustLens Global Threat Search</span>
         </div>

@@ -15,8 +15,9 @@ import {
 } from './components/InfoModals';
 import { ScanResult, ScanType } from './types';
 import { INITIAL_RECENT_SCANS } from './data/threats';
+import { ThemeProvider } from './context/ThemeContext';
 
-export function App() {
+export function AppContent() {
   const [currentTab, setCurrentTab] = useState<
     'home' | 'scan' | 'learn' | 'history' | 'result'
   >('home');
@@ -80,7 +81,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f9f9ff] text-[#111c2d]">
+    <div className="min-h-screen flex flex-col bg-[#f9f9ff] dark:bg-[#070b14] text-[#111c2d] dark:text-slate-100 transition-colors duration-200">
       {/* Fixed Navigation Header */}
       <Header
         currentTab={
@@ -134,7 +135,11 @@ export function App() {
         )}
 
         {currentTab === 'learn' && (
-          <LearnView onStartScan={() => handleStartScan('message')} />
+          <LearnView
+            onStartScan={() => handleStartScan('message')}
+            scans={scans}
+            onSelectScan={handleSelectPastScan}
+          />
         )}
 
         {currentTab === 'history' && (
@@ -189,4 +194,13 @@ export function App() {
   );
 }
 
+export function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
+  );
+}
+
 export default App;
+

@@ -168,42 +168,42 @@ export const ScanView: React.FC<ScanViewProps> = ({
     <div className="flex flex-col w-full h-full max-w-[1280px] mx-auto px-4 md:px-10 py-12 relative overflow-hidden">
       {/* Decorative Background Glows */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-[-10%] right-[-5%] w-[40%] h-[40%] rounded-full bg-gradient-to-br from-[#d6e3ff]/30 to-transparent blur-[90px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-gradient-to-tr from-[#e2dfff]/20 to-transparent blur-[100px]" />
+        <div className="absolute top-[-10%] right-[-5%] w-[40%] h-[40%] rounded-full bg-gradient-to-br from-[#d6e3ff]/30 dark:from-[#1e293b]/20 to-transparent blur-[90px]" />
+        <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-gradient-to-tr from-[#e2dfff]/20 dark:from-[#312e81]/20 to-transparent blur-[100px]" />
       </div>
 
       <div className="relative z-10 flex flex-col items-center justify-center min-h-[calc(100vh-12rem)]">
         {/* Header Section */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#dee8ff] shadow-xs mb-5 relative group overflow-hidden">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#dee8ff] dark:bg-slate-800 shadow-xs mb-5 relative group overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-[#000000]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <Lock className="w-8 h-8 text-[#000000] transition-transform duration-500 group-hover:scale-110" />
+            <Lock className="w-8 h-8 text-[#000000] dark:text-slate-100 transition-transform duration-500 group-hover:scale-110" />
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#111c2d] mb-3 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-bold text-[#111c2d] dark:text-white mb-3 tracking-tight">
             Analyse Suspicious Content
           </h1>
-          <p className="text-sm sm:text-base text-[#44474d] max-w-lg mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#44474d] dark:text-slate-400 max-w-lg mx-auto leading-relaxed">
             Paste any message, link, or upload a screenshot to instantly scan for
             phishing, scams, or malicious intent using TrustLens AI.
           </p>
         </div>
 
         {/* Main Interaction Card */}
-        <div className="w-full max-w-3xl bg-white rounded-3xl shadow-xl shadow-[#111c2d]/5 p-6 sm:p-8 relative overflow-hidden border border-[#c5c6cd]/30 transition-all duration-300">
+        <div className="w-full max-w-3xl bg-white dark:bg-[#111928] rounded-3xl shadow-xl shadow-[#111c2d]/5 dark:shadow-black/20 p-6 sm:p-8 relative overflow-hidden border border-[#c5c6cd]/30 dark:border-slate-800 transition-all duration-300">
           {/* Segmented Control */}
-          <div className="grid grid-cols-3 bg-[#f0f3ff] p-1.5 rounded-xl mb-6 relative">
+          <div className="grid grid-cols-3 bg-[#f0f3ff] dark:bg-[#0c1220] p-1.5 rounded-xl mb-6 relative">
             <button
               onClick={() => setActiveTab('screenshot')}
               className={`py-3 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all flex flex-col items-center gap-1 cursor-pointer ${
                 activeTab === 'screenshot'
-                  ? 'bg-white text-[#000000] shadow-sm'
-                  : 'text-[#44474d] hover:text-[#111c2d]'
+                  ? 'bg-white dark:bg-[#1e293b] text-[#000000] dark:text-white shadow-sm'
+                  : 'text-[#44474d] dark:text-slate-400 hover:text-[#111c2d] dark:hover:text-slate-200'
               }`}
             >
               <ImageIcon
                 className={`w-5 h-5 ${
-                  activeTab === 'screenshot' ? 'text-[#000000]' : 'text-[#44474d]'
+                  activeTab === 'screenshot' ? 'text-[#000000] dark:text-white' : 'text-[#44474d] dark:text-slate-400'
                 }`}
               />
               Screenshot
@@ -213,13 +213,13 @@ export const ScanView: React.FC<ScanViewProps> = ({
               onClick={() => setActiveTab('message')}
               className={`py-3 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all flex flex-col items-center gap-1 cursor-pointer ${
                 activeTab === 'message'
-                  ? 'bg-white text-[#000000] shadow-sm'
-                  : 'text-[#44474d] hover:text-[#111c2d]'
+                  ? 'bg-white dark:bg-[#1e293b] text-[#000000] dark:text-white shadow-sm'
+                  : 'text-[#44474d] dark:text-slate-400 hover:text-[#111c2d] dark:hover:text-slate-200'
               }`}
             >
               <MessageSquare
                 className={`w-5 h-5 ${
-                  activeTab === 'message' ? 'text-[#000000]' : 'text-[#44474d]'
+                  activeTab === 'message' ? 'text-[#000000] dark:text-white' : 'text-[#44474d] dark:text-slate-400'
                 }`}
               />
               Message
@@ -229,13 +229,13 @@ export const ScanView: React.FC<ScanViewProps> = ({
               onClick={() => setActiveTab('link')}
               className={`py-3 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all flex flex-col items-center gap-1 cursor-pointer ${
                 activeTab === 'link'
-                  ? 'bg-white text-[#000000] shadow-sm'
-                  : 'text-[#44474d] hover:text-[#111c2d]'
+                  ? 'bg-white dark:bg-[#1e293b] text-[#000000] dark:text-white shadow-sm'
+                  : 'text-[#44474d] dark:text-slate-400 hover:text-[#111c2d] dark:hover:text-slate-200'
               }`}
             >
               <Link2
                 className={`w-5 h-5 ${
-                  activeTab === 'link' ? 'text-[#000000]' : 'text-[#44474d]'
+                  activeTab === 'link' ? 'text-[#000000] dark:text-white' : 'text-[#44474d] dark:text-slate-400'
                 }`}
               />
               Link
@@ -244,8 +244,8 @@ export const ScanView: React.FC<ScanViewProps> = ({
 
           {/* Preset quick test helper */}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <span className="text-xs font-semibold text-[#44474d] uppercase tracking-wider flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#4b41e1]" /> Quick Test Presets:
+            <span className="text-xs font-semibold text-[#44474d] dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
+              <Sparkles className="w-3.5 h-3.5 text-[#4b41e1] dark:text-[#818cf8]" /> Quick Test Presets:
             </span>
             <div className="flex flex-wrap gap-1.5">
               {SAMPLE_PRESETS.map((preset) => (
@@ -259,7 +259,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
                       setTextInput(preset.text);
                     }
                   }}
-                  className="text-[11px] font-medium bg-[#f0f3ff] hover:bg-[#dee8ff] text-[#111c2d] px-2.5 py-1 rounded-md transition-colors border border-[#c5c6cd]/40 cursor-pointer"
+                  className="text-[11px] font-medium bg-[#f0f3ff] dark:bg-[#0c1220] hover:bg-[#dee8ff] dark:hover:bg-slate-800 text-[#111c2d] dark:text-slate-200 px-2.5 py-1 rounded-md transition-colors border border-[#c5c6cd]/40 dark:border-slate-800 cursor-pointer"
                 >
                   {preset.label}
                 </button>
@@ -287,40 +287,40 @@ export const ScanView: React.FC<ScanViewProps> = ({
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-[#c5c6cd] hover:border-[#4b41e1] bg-[#F1F5F9]/60 hover:bg-[#dee8ff]/30 rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 group"
+                  className="border-2 border-dashed border-[#c5c6cd] dark:border-slate-700 hover:border-[#4b41e1] dark:hover:border-[#818cf8] bg-[#F1F5F9]/60 dark:bg-[#0c1220]/60 hover:bg-[#dee8ff]/30 dark:hover:bg-slate-800/50 rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 group"
                 >
-                  <div className="w-14 h-14 rounded-full bg-[#e7eeff] flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                    <UploadCloud className="w-7 h-7 text-[#4b41e1]" />
+                  <div className="w-14 h-14 rounded-full bg-[#e7eeff] dark:bg-slate-800 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <UploadCloud className="w-7 h-7 text-[#4b41e1] dark:text-[#818cf8]" />
                   </div>
-                  <h4 className="text-base font-semibold text-[#111c2d] mb-1">
+                  <h4 className="text-base font-semibold text-[#111c2d] dark:text-white mb-1">
                     Click or Drag & Drop screenshot here
                   </h4>
-                  <p className="text-xs text-[#44474d] max-w-sm mx-auto mb-4">
+                  <p className="text-xs text-[#44474d] dark:text-slate-400 max-w-sm mx-auto mb-4">
                     Supports PNG, JPG, WebP. TrustLens AI will OCR and inspect visual indicators, spoofed logos, and urgent copy.
                   </p>
-                  <span className="inline-block text-xs font-semibold text-[#4b41e1] bg-white px-4 py-2 rounded-lg border border-[#c5c6cd]/50 shadow-2xs group-hover:bg-[#4b41e1] group-hover:text-white transition-colors">
+                  <span className="inline-block text-xs font-semibold text-[#4b41e1] dark:text-[#818cf8] bg-white dark:bg-slate-800 px-4 py-2 rounded-lg border border-[#c5c6cd]/50 dark:border-slate-700 shadow-2xs group-hover:bg-[#4b41e1] group-hover:text-white transition-colors">
                     Browse File
                   </span>
                 </div>
               ) : (
-                <div className="relative bg-[#F1F5F9] rounded-2xl p-4 border border-[#c5c6cd]/60">
+                <div className="relative bg-[#F1F5F9] dark:bg-[#0c1220] rounded-2xl p-4 border border-[#c5c6cd]/60 dark:border-slate-700">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <ImageIcon className="w-4 h-4 text-[#4b41e1]" />
-                      <span className="text-xs font-semibold text-[#111c2d] truncate max-w-xs">
+                      <ImageIcon className="w-4 h-4 text-[#4b41e1] dark:text-[#818cf8]" />
+                      <span className="text-xs font-semibold text-[#111c2d] dark:text-white truncate max-w-xs">
                         {imageFile.name}
                       </span>
                     </div>
                     <button
                       onClick={() => setImageFile(null)}
-                      className="p-1 rounded-full hover:bg-white text-[#44474d] hover:text-[#EF4444] transition-colors"
+                      className="p-1 rounded-full hover:bg-white dark:hover:bg-slate-800 text-[#44474d] dark:text-slate-400 hover:text-[#EF4444] transition-colors cursor-pointer"
                       title="Remove image"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
 
-                  <div className="max-h-64 overflow-hidden rounded-lg bg-black/5 flex items-center justify-center">
+                  <div className="max-h-64 overflow-hidden rounded-lg bg-black/5 dark:bg-black/30 flex items-center justify-center">
                     <img
                       src={imageFile.previewUrl}
                       alt="Uploaded screenshot"
@@ -334,7 +334,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
                       value={textInput}
                       onChange={(e) => setTextInput(e.target.value)}
                       placeholder="Optional notes or context about this screenshot..."
-                      className="w-full bg-white text-xs text-[#111c2d] p-2.5 rounded-lg border border-[#c5c6cd]/60 focus:outline-none focus:border-[#4b41e1]"
+                      className="w-full bg-white dark:bg-[#111928] text-xs text-[#111c2d] dark:text-white p-2.5 rounded-lg border border-[#c5c6cd]/60 dark:border-slate-700 focus:outline-none focus:border-[#4b41e1]"
                     />
                   </div>
                 </div>
@@ -347,7 +347,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
             <div className="relative mb-6">
               <label
                 htmlFor="message-input"
-                className="absolute -top-2.5 left-4 bg-white px-2 text-xs font-semibold text-[#44474d] z-10"
+                className="absolute -top-2.5 left-4 bg-white dark:bg-[#111928] px-2 text-xs font-semibold text-[#44474d] dark:text-slate-300 z-10"
               >
                 Paste content here
               </label>
@@ -359,16 +359,16 @@ export const ScanView: React.FC<ScanViewProps> = ({
                   maxLength={2000}
                   onChange={(e) => setTextInput(e.target.value)}
                   placeholder="e.g., 'URGENT: Your account has been locked. Click here to verify your identity immediately...'"
-                  className="w-full bg-[#F1F5F9] rounded-2xl p-5 min-h-[200px] resize-none text-sm text-[#111c2d] border border-[#c5c6cd] focus:outline-none focus:border-[#4b41e1] focus:ring-1 focus:ring-[#4b41e1] transition-all placeholder:text-[#44474d]/50"
+                  className="w-full bg-[#F1F5F9] dark:bg-[#0c1220] rounded-2xl p-5 min-h-[200px] resize-none text-sm text-[#111c2d] dark:text-slate-100 border border-[#c5c6cd] dark:border-slate-700 focus:outline-none focus:border-[#4b41e1] focus:ring-1 focus:ring-[#4b41e1] transition-all placeholder:text-[#44474d]/50 dark:placeholder:text-slate-500"
                 />
 
                 {/* Floating Paste Quick-Fill (Visible when empty) */}
                 {textInput.length === 0 && (
                   <button
                     onClick={() => handleSimulatePaste()}
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 bg-white px-5 py-2.5 rounded-full shadow-md text-[#000000] text-xs font-semibold hover:bg-[#f0f3ff] transition-all duration-300 hover:shadow-lg hover:scale-105 border border-[#c5c6cd]/50 cursor-pointer"
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 bg-white dark:bg-[#1e293b] px-5 py-2.5 rounded-full shadow-md text-[#000000] dark:text-white text-xs font-semibold hover:bg-[#f0f3ff] dark:hover:bg-slate-700 transition-all duration-300 hover:shadow-lg hover:scale-105 border border-[#c5c6cd]/50 dark:border-slate-700 cursor-pointer"
                   >
-                    <Clipboard className="w-4 h-4 text-[#4b41e1]" />
+                    <Clipboard className="w-4 h-4 text-[#4b41e1] dark:text-[#818cf8]" />
                     Paste Suspicious Offer
                   </button>
                 )}
@@ -381,7 +381,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
             <div className="relative mb-6">
               <label
                 htmlFor="link-input"
-                className="absolute -top-2.5 left-4 bg-white px-2 text-xs font-semibold text-[#44474d] z-10"
+                className="absolute -top-2.5 left-4 bg-white dark:bg-[#111928] px-2 text-xs font-semibold text-[#44474d] dark:text-slate-300 z-10"
               >
                 Enter suspicious URL
               </label>
@@ -393,16 +393,16 @@ export const ScanView: React.FC<ScanViewProps> = ({
                   value={linkInput}
                   onChange={(e) => setLinkInput(e.target.value)}
                   placeholder="e.g., https://usps-tracking-portal-online.com/fee or bit.ly/hr-login"
-                  className="w-full bg-[#F1F5F9] rounded-2xl p-5 text-sm text-[#111c2d] border border-[#c5c6cd] focus:outline-none focus:border-[#4b41e1] focus:ring-1 focus:ring-[#4b41e1] transition-all placeholder:text-[#44474d]/50"
+                  className="w-full bg-[#F1F5F9] dark:bg-[#0c1220] rounded-2xl p-5 text-sm text-[#111c2d] dark:text-slate-100 border border-[#c5c6cd] dark:border-slate-700 focus:outline-none focus:border-[#4b41e1] focus:ring-1 focus:ring-[#4b41e1] transition-all placeholder:text-[#44474d]/50 dark:placeholder:text-slate-500"
                 />
               </div>
 
               {linkInput && (
-                <div className="mt-3 p-3 bg-[#f0f3ff] rounded-xl border border-[#c5c6cd]/40 text-xs text-[#44474d] flex items-center gap-2">
-                  <Link2 className="w-4 h-4 text-[#4b41e1] shrink-0" />
+                <div className="mt-3 p-3 bg-[#f0f3ff] dark:bg-[#0c1220] rounded-xl border border-[#c5c6cd]/40 dark:border-slate-700 text-xs text-[#44474d] dark:text-slate-300 flex items-center gap-2">
+                  <Link2 className="w-4 h-4 text-[#4b41e1] dark:text-[#818cf8] shrink-0" />
                   <span>
                     Evaluating destination host & homoglyph structures for{' '}
-                    <strong className="text-[#111c2d] font-mono">{linkInput}</strong>
+                    <strong className="text-[#111c2d] dark:text-white font-mono">{linkInput}</strong>
                   </span>
                 </div>
               )}
@@ -411,14 +411,14 @@ export const ScanView: React.FC<ScanViewProps> = ({
 
           {/* Footer Metadata */}
           <div className="flex items-center justify-between mb-6 px-1">
-            <div className="flex items-center gap-1.5 text-[#44474d] opacity-75">
+            <div className="flex items-center gap-1.5 text-[#44474d] dark:text-slate-400 opacity-75">
               <Lock className="w-3.5 h-3.5 text-[#10B981]" />
               <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
                 End-to-End Encrypted & Anonymous
               </span>
             </div>
 
-            <div className="text-xs text-[#44474d] font-mono">
+            <div className="text-xs text-[#44474d] dark:text-slate-400 font-mono">
               {activeTab === 'message'
                 ? `${textInput.length} / 2000`
                 : activeTab === 'link'
@@ -431,7 +431,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
 
           {/* Scan Error Notice */}
           {scanError && (
-            <div className="mb-4 p-3 bg-[#ffdad6] text-[#ba1a1a] rounded-xl text-xs flex items-center gap-2 border border-[#ffdad6]">
+            <div className="mb-4 p-3 bg-[#ffdad6] dark:bg-red-950/70 text-[#ba1a1a] dark:text-red-200 rounded-xl text-xs flex items-center gap-2 border border-[#ffdad6] dark:border-red-900">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{scanError}</span>
             </div>
@@ -443,13 +443,13 @@ export const ScanView: React.FC<ScanViewProps> = ({
             disabled={!isFormValid || isScanning}
             className={`w-full py-4 sm:py-5 rounded-xl font-semibold text-base sm:text-lg transition-all duration-300 flex items-center justify-center gap-3 relative overflow-hidden cursor-pointer ${
               isFormValid && !isScanning
-                ? 'bg-[#000000] text-white hover:bg-[#000000]/85 shadow-lg shadow-[#000000]/15 hover:-translate-y-0.5'
-                : 'bg-[#d8e3fb] text-[#44474d] cursor-not-allowed opacity-70'
+                ? 'bg-[#000000] dark:bg-white text-white dark:text-[#0b101b] hover:bg-[#000000]/85 dark:hover:bg-slate-100 shadow-lg shadow-[#000000]/15 hover:-translate-y-0.5'
+                : 'bg-[#d8e3fb] dark:bg-slate-800 text-[#44474d] dark:text-slate-500 cursor-not-allowed opacity-70'
             }`}
           >
             {isScanning ? (
               <>
-                <Loader2 className="w-5 h-5 animate-spin text-white" />
+                <Loader2 className="w-5 h-5 animate-spin text-white dark:text-[#0b101b]" />
                 <span>{scanStep || 'Analysing with TrustLens AI...'}</span>
               </>
             ) : (
@@ -463,10 +463,10 @@ export const ScanView: React.FC<ScanViewProps> = ({
 
         {/* Trusted By Footer Ribbon */}
         <div className="mt-12 w-full max-w-3xl flex items-center justify-center gap-6 opacity-60">
-          <span className="text-xs font-semibold text-[#44474d] uppercase tracking-widest">
+          <span className="text-xs font-semibold text-[#44474d] dark:text-slate-400 uppercase tracking-widest">
             TRUSTED INTELLIGENCE
           </span>
-          <div className="flex items-center gap-4 text-[#44474d]">
+          <div className="flex items-center gap-4 text-[#44474d] dark:text-slate-400">
             <div className="flex items-center gap-1 text-xs">
               <Check className="w-3.5 h-3.5 text-[#10B981]" /> Zero Data Storage
             </div>

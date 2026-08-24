@@ -59,22 +59,36 @@ export interface LearningModule {
   totalModules: number;
   title: string;
   subtitle: string;
+  channelType: 'sms' | 'email' | 'slack' | 'web3' | 'browser_popup';
   senderName: string;
   senderAddress: string;
   senderWarning?: string;
   flagsFoundCount: number;
   flags: Record<string, HighlightDetail>;
   paragraphs: Array<{
-    text: string;
-    highlights?: Array<{
-      key: string;
-      phrase: string;
-      iconName?: string;
-      styleClass: string;
+    text?: string;
+    elements?: Array<{
+      text: string;
+      highlightKey?: string;
+      isHotspot?: boolean;
+      emoji?: string;
     }>;
   }>;
   actionButtonText?: string;
   actionButtonUrl?: string;
+  actionType?: 'link' | 'tel' | 'wallet' | 'download';
+  imageOrScreenshotUrl?: string;
+  imageCaption?: string;
   footerSignoff?: string;
   referenceId?: string;
+}
+
+export interface SecurityTip {
+  id: string;
+  category: string;
+  title: string;
+  tip: string;
+  actionableStep: string;
+  tag: string;
+  iconName?: string;
 }

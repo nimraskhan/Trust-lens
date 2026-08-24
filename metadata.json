@@ -2,6 +2,7 @@
   "name": "TrustLens",
   "description": "Proactive AI intelligence platform for detecting phishing, deceptive messages, suspicious URLs, and cybersecurity threats.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
-
