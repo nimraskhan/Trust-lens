@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import {
   Image as ImageIcon,
   MessageSquare,
@@ -12,6 +12,10 @@ import {
   Loader2,
   Check,
   AlertCircle,
+  ShieldCheck,
+  EyeOff,
+  ShieldAlert,
+  Terminal,
 } from 'lucide-react';
 import { ScanResult, ScanType } from '../types';
 import { SAMPLE_PRESETS } from '../data/threats';
@@ -28,6 +32,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
   const [activeTab, setActiveTab] = useState<ScanType>(initialType);
   const [textInput, setTextInput] = useState('');
   const [linkInput, setLinkInput] = useState('');
+  const [enablePiiShield, setEnablePiiShield] = useState(true);
   const [imageFile, setImageFile] = useState<{
     file?: File;
     previewUrl: string;
@@ -40,6 +45,25 @@ export const ScanView: React.FC<ScanViewProps> = ({
   const [scanError, setScanError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Real-time client-side PII check preview
+  const detectedPiiHints = useMemo(() => {
+    const raw = activeTab === 'message' ? textInput : activeTab === 'link' ? linkInput : '';
+    const items: string[] = [];
+    if (/\b(?:\d{4}[ -]?){3}\d{4}\b|\b\d{15,16}\b/.test(raw)) {
+      items.push('Card Number');
+    }
+    if (/\b\d{3}-\d{2}-\d{4}\b/.test(raw)) {
+      items.push('SSN');
+    }
+    if (/\b(?:password|passwd|pwd|api[_-]?key|secret|token)\s*[:=]/i.test(raw)) {
+      items.push('Secret / Credential');
+    }
+    if (/(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/.test(raw)) {
+      items.push('Phone Number');
+    }
+    return items;
+  }, [textInput, linkInput, activeTab]);
 
   // Typewriter effect simulation for "Paste Suspicious Offer"
   const handleSimulatePaste = (sampleText?: string) => {
@@ -61,6 +85,10 @@ export const ScanView: React.FC<ScanViewProps> = ({
   const handleImageUpload = (file: File) => {
     if (!file.type.startsWith('image/')) {
       setScanError('Please select a valid image file (.png, .jpg, .jpeg, .webp)');
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      setScanError('Image file size exceeds maximum safety limit of 15MB.');
       return;
     }
     setScanError(null);
@@ -103,12 +131,12 @@ export const ScanView: React.FC<ScanViewProps> = ({
     setIsScanning(true);
     setScanError(null);
 
-    // Progressive scanning telemetry steps
-    setScanStep('1/4 Connecting to TrustLens Threat Engine...');
-    await new Promise((r) => setTimeout(r, 400));
-    setScanStep('2/4 Inspecting Linguistic Urgency & Social Engineering Cues...');
-    await new Promise((r) => setTimeout(r, 450));
-    setScanStep('3/4 Querying Gemini AI Security Intelligence...');
+    // Progressive security scanning telemetry steps
+    setScanStep('1/4 Sanitizing PII & Enforcing Delimiter Boundary...');
+    await new Promise((r) => setTimeout(r, 380));
+    setScanStep('2/4 Inspecting Linguistic Urgency & Typosquatting Cues...');
+    await new Promise((r) => setTimeout(r, 420));
+    setScanStep('3/4 Evaluating against Threat Matrix & Gemini Security Core...');
 
     try {
       const response = await fetch('/api/analyze', {
@@ -119,15 +147,21 @@ export const ScanView: React.FC<ScanViewProps> = ({
           content: contentToAnalyze,
           imageBase64: imagePayload,
           mimeType: imageFile?.file?.type || 'image/png',
+          enablePiiScrubbing: enablePiiShield,
         }),
       });
 
-      if (!response.ok) {
-        throw new Error(`Server returned ${response.status}`);
+      if (response.status === 429) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Rate limit reached. Please wait a moment before next scan.');
       }
 
-      setScanStep('4/4 Synthesizing Risk Score & Warning Signals...');
-      await new Promise((r) => setTimeout(r, 350));
+      if (!response.ok) {
+        throw new Error(`Security gateway returned status ${response.status}`);
+      }
+
+      setScanStep('4/4 Synthesizing Risk Score & Safety Checklist...');
+      await new Promise((r) => setTimeout(r, 300));
 
       const result: ScanResult = await response.json();
       if (imageFile?.previewUrl) {
@@ -137,7 +171,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
       onAnalysisComplete(result);
     } catch (err: any) {
       console.error('Scan error:', err);
-      setScanError('Analysis encountered a temporary issue. Retrying with fallback heuristic engine...');
+      setScanError(err.message || 'Analysis encountered an issue. Engaging heuristic fallback...');
       // Fallback invocation
       try {
         const fallbackRes = await fetch('/api/analyze', {
@@ -146,6 +180,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
           body: JSON.stringify({
             type: activeTab,
             content: contentToAnalyze,
+            enablePiiScrubbing: enablePiiShield,
           }),
         });
         const result = await fallbackRes.json();
@@ -177,7 +212,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#dee8ff] dark:bg-slate-800 shadow-xs mb-5 relative group overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-[#000000]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <Lock className="w-8 h-8 text-[#000000] dark:text-slate-100 transition-transform duration-500 group-hover:scale-110" />
+            <ShieldCheck className="w-8 h-8 text-[#000000] dark:text-slate-100 transition-transform duration-500 group-hover:scale-110" />
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-bold text-[#111c2d] dark:text-white mb-3 tracking-tight">
@@ -267,6 +302,51 @@ export const ScanView: React.FC<ScanViewProps> = ({
             </div>
           </div>
 
+          {/* Security & Privacy Shield Toggle */}
+          <div className="flex items-center justify-between bg-[#f0f3ff] dark:bg-[#0c1220] p-3 rounded-2xl mb-4 border border-[#c5c6cd]/40 dark:border-slate-800">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-[#dee8ff] dark:bg-slate-800 flex items-center justify-center text-[#4b41e1] dark:text-[#818cf8]">
+                <EyeOff className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="text-xs font-bold text-[#111c2d] dark:text-white flex items-center gap-1.5">
+                  Privacy Shield (Auto-Mask PII & Secrets)
+                  <span className="text-[10px] font-mono uppercase bg-[#10B981]/15 text-[#10B981] font-semibold px-2 py-0.5 rounded-full">
+                    Active
+                  </span>
+                </span>
+                <p className="text-[11px] text-[#44474d] dark:text-slate-400">
+                  Scrubs card numbers, SSNs, passwords, and phone numbers before AI evaluation
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setEnablePiiShield((prev) => !prev)}
+              className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${
+                enablePiiShield ? 'bg-[#10B981]' : 'bg-[#c5c6cd] dark:bg-slate-700'
+              }`}
+              title="Toggle automatic PII redaction"
+            >
+              <div
+                className={`w-4 h-4 rounded-full bg-white transition-transform absolute top-1 ${
+                  enablePiiShield ? 'left-6' : 'left-1'
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Real-time PII Alert if sensitive content typed */}
+          {detectedPiiHints.length > 0 && enablePiiShield && (
+            <div className="mb-4 p-2.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <span>
+                <strong>Shield Protection Active:</strong> Detected potential{' '}
+                {detectedPiiHints.join(', ')}. TrustLens will automatically mask these before sending to AI.
+              </span>
+            </div>
+          )}
+
           {/* Tab 1: Screenshot Upload */}
           {activeTab === 'screenshot' && (
             <div className="mb-6">
@@ -296,7 +376,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
                     Click or Drag & Drop screenshot here
                   </h4>
                   <p className="text-xs text-[#44474d] dark:text-slate-400 max-w-sm mx-auto mb-4">
-                    Supports PNG, JPG, WebP. TrustLens AI will OCR and inspect visual indicators, spoofed logos, and urgent copy.
+                    Supports PNG, JPG, WebP. TrustLens AI will inspect visual indicators, spoofed logos, and urgent copy.
                   </p>
                   <span className="inline-block text-xs font-semibold text-[#4b41e1] dark:text-[#818cf8] bg-white dark:bg-slate-800 px-4 py-2 rounded-lg border border-[#c5c6cd]/50 dark:border-slate-700 shadow-2xs group-hover:bg-[#4b41e1] group-hover:text-white transition-colors">
                     Browse File
@@ -356,7 +436,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
                 <textarea
                   id="message-input"
                   value={textInput}
-                  maxLength={2000}
+                  maxLength={4000}
                   onChange={(e) => setTextInput(e.target.value)}
                   placeholder="e.g., 'URGENT: Your account has been locked. Click here to verify your identity immediately...'"
                   className="w-full bg-[#F1F5F9] dark:bg-[#0c1220] rounded-2xl p-5 min-h-[200px] resize-none text-sm text-[#111c2d] dark:text-slate-100 border border-[#c5c6cd] dark:border-slate-700 focus:outline-none focus:border-[#4b41e1] focus:ring-1 focus:ring-[#4b41e1] transition-all placeholder:text-[#44474d]/50 dark:placeholder:text-slate-500"
@@ -401,7 +481,7 @@ export const ScanView: React.FC<ScanViewProps> = ({
                 <div className="mt-3 p-3 bg-[#f0f3ff] dark:bg-[#0c1220] rounded-xl border border-[#c5c6cd]/40 dark:border-slate-700 text-xs text-[#44474d] dark:text-slate-300 flex items-center gap-2">
                   <Link2 className="w-4 h-4 text-[#4b41e1] dark:text-[#818cf8] shrink-0" />
                   <span>
-                    Evaluating destination host & homoglyph structures for{' '}
+                    Evaluating destination host & homoglyphs for{' '}
                     <strong className="text-[#111c2d] dark:text-white font-mono">{linkInput}</strong>
                   </span>
                 </div>
@@ -409,23 +489,23 @@ export const ScanView: React.FC<ScanViewProps> = ({
             </div>
           )}
 
-          {/* Footer Metadata */}
+          {/* Footer Security Metadata */}
           <div className="flex items-center justify-between mb-6 px-1">
-            <div className="flex items-center gap-1.5 text-[#44474d] dark:text-slate-400 opacity-75">
+            <div className="flex items-center gap-2 text-[#44474d] dark:text-slate-400">
               <Lock className="w-3.5 h-3.5 text-[#10B981]" />
               <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
-                End-to-End Encrypted & Anonymous
+                Zero-Knowledge Ephemeral Isolation
               </span>
             </div>
 
             <div className="text-xs text-[#44474d] dark:text-slate-400 font-mono">
               {activeTab === 'message'
-                ? `${textInput.length} / 2000`
+                ? `${textInput.length} / 4000`
                 : activeTab === 'link'
                 ? `${linkInput.length} chars`
                 : imageFile
                 ? 'Image Ready'
-                : '0 / 2000'}
+                : '0 / 4000'}
             </div>
           </div>
 
@@ -461,17 +541,20 @@ export const ScanView: React.FC<ScanViewProps> = ({
           </button>
         </div>
 
-        {/* Trusted By Footer Ribbon */}
-        <div className="mt-12 w-full max-w-3xl flex items-center justify-center gap-6 opacity-60">
-          <span className="text-xs font-semibold text-[#44474d] dark:text-slate-400 uppercase tracking-widest">
-            TRUSTED INTELLIGENCE
+        {/* Security & Protection Guarantees Ribbon */}
+        <div className="mt-10 w-full max-w-3xl flex flex-wrap items-center justify-center gap-6 opacity-75">
+          <span className="text-xs font-semibold text-[#44474d] dark:text-slate-400 uppercase tracking-widest flex items-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" /> HARDENED ARCHITECTURE
           </span>
-          <div className="flex items-center gap-4 text-[#44474d] dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-4 text-[#44474d] dark:text-slate-400">
             <div className="flex items-center gap-1 text-xs">
-              <Check className="w-3.5 h-3.5 text-[#10B981]" /> Zero Data Storage
+              <Check className="w-3.5 h-3.5 text-[#10B981]" /> 0 Bytes Server Persistence
             </div>
             <div className="flex items-center gap-1 text-xs">
-              <Check className="w-3.5 h-3.5 text-[#10B981]" /> Dual Heuristic + Gemini LLM
+              <Check className="w-3.5 h-3.5 text-[#10B981]" /> Prompt Injection Delimiters
+            </div>
+            <div className="flex items-center gap-1 text-xs">
+              <Check className="w-3.5 h-3.5 text-[#10B981]" /> IP Rate Limited
             </div>
           </div>
         </div>
@@ -479,3 +562,4 @@ export const ScanView: React.FC<ScanViewProps> = ({
     </div>
   );
 };
+

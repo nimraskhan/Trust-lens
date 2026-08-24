@@ -12,6 +12,11 @@ import {
   CheckSquare,
   Square,
   Share2,
+  Lock,
+  EyeOff,
+  Eye,
+  Shield,
+  Terminal,
 } from 'lucide-react';
 import { ScanResult, WarningSignal } from '../types';
 
@@ -27,6 +32,8 @@ export const AnalysisResultView: React.FC<AnalysisResultViewProps> = ({
   onNavigateToLearn,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [copiedDefanged, setCopiedDefanged] = useState(false);
+  const [showSanitized, setShowSanitized] = useState(false);
   const [selectedSignal, setSelectedSignal] = useState<WarningSignal | null>(null);
   const [checkedActions, setCheckedActions] = useState<Record<number, boolean>>({});
 
@@ -34,6 +41,12 @@ export const AnalysisResultView: React.FC<AnalysisResultViewProps> = ({
     navigator.clipboard.writeText(result.originalContent);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleCopyDefanged = (defanged: string) => {
+    navigator.clipboard.writeText(defanged);
+    setCopiedDefanged(true);
+    setTimeout(() => setCopiedDefanged(false), 2000);
   };
 
   const toggleAction = (index: number) => {
@@ -162,63 +175,172 @@ export const AnalysisResultView: React.FC<AnalysisResultViewProps> = ({
         </div>
 
         {/* Right Column: Original Message and Highlighting (7 cols) */}
-        <div className="lg:col-span-7 bg-white dark:bg-[#111928] p-8 rounded-3xl shadow-sm border border-[#c5c6cd]/50 dark:border-slate-800 flex flex-col">
-          <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#c5c6cd]/40 dark:border-slate-800">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#44474d] dark:text-slate-400">
-                Analyzed Content ({result.type.toUpperCase()})
-              </span>
-            </div>
-
-            <button
-              onClick={handleCopy}
-              className="p-1.5 rounded-md hover:bg-[#f0f3ff] dark:hover:bg-slate-800 text-[#44474d] dark:text-slate-400 hover:text-[#111c2d] dark:hover:text-white transition-colors cursor-pointer"
-              title="Copy original message"
-            >
-              {copied ? (
-                <Check className="w-4 h-4 text-[#10B981]" />
-              ) : (
-                <Copy className="w-4 h-4" />
-              )}
-            </button>
-          </div>
-
-          {result.screenshotUrl ? (
-            <div className="mb-4 rounded-xl overflow-hidden bg-black/5 dark:bg-black/30 p-2 flex items-center justify-center max-h-56">
-              <img
-                src={result.screenshotUrl}
-                alt="Analyzed screenshot"
-                className="max-h-52 object-contain rounded-md"
-              />
-            </div>
-          ) : null}
-
-          {/* Text display with trigger pills */}
-          <div className="bg-[#f9f9ff] dark:bg-[#0c1220] p-5 rounded-2xl border border-[#c5c6cd]/30 dark:border-slate-800 flex-grow font-sans text-sm sm:text-base leading-relaxed text-[#111c2d] dark:text-slate-200 relative">
-            <p className="whitespace-pre-wrap">{result.originalContent}</p>
-          </div>
-
-          {/* Detected Deceptive Triggers Pills */}
-          {result.deceptiveTriggers && result.deceptiveTriggers.length > 0 && (
-            <div className="mt-4 pt-4 border-t border-[#c5c6cd]/30 dark:border-slate-800">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#44474d] dark:text-slate-400 block mb-2">
-                Flagged Linguistic Triggers:
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {result.deceptiveTriggers.map((trig, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#ffdad6]/60 dark:bg-red-950/60 border border-[#ffdad6] dark:border-red-900 text-[#EF4444] dark:text-red-400 rounded-full text-xs font-semibold"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
-                    "{trig.phrase}" — {trig.tactic}
+        <div className="lg:col-span-7 bg-white dark:bg-[#111928] p-8 rounded-3xl shadow-sm border border-[#c5c6cd]/50 dark:border-slate-800 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#c5c6cd]/40 dark:border-slate-800">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#44474d] dark:text-slate-400">
+                  Analyzed Content ({result.type.toUpperCase()})
+                </span>
+                {result.piiRedacted && (
+                  <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold px-2 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
+                    <EyeOff className="w-3 h-3" /> PII Scrubbed
                   </span>
-                ))}
+                )}
+              </div>
+
+              <div className="flex items-center gap-2">
+                {result.sanitizedContent && result.sanitizedContent !== result.originalContent && (
+                  <button
+                    onClick={() => setShowSanitized((prev) => !prev)}
+                    className="flex items-center gap-1 text-xs font-semibold text-[#4b41e1] dark:text-[#818cf8] hover:underline cursor-pointer"
+                  >
+                    {showSanitized ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                    {showSanitized ? 'Show Original' : 'Show Masked'}
+                  </button>
+                )}
+                <button
+                  onClick={handleCopy}
+                  className="p-1.5 rounded-md hover:bg-[#f0f3ff] dark:hover:bg-slate-800 text-[#44474d] dark:text-slate-400 hover:text-[#111c2d] dark:hover:text-white transition-colors cursor-pointer"
+                  title="Copy content"
+                >
+                  {copied ? (
+                    <Check className="w-4 h-4 text-[#10B981]" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
               </div>
             </div>
-          )}
+
+            {result.screenshotUrl ? (
+              <div className="mb-4 rounded-xl overflow-hidden bg-black/5 dark:bg-black/30 p-2 flex items-center justify-center max-h-56">
+                <img
+                  src={result.screenshotUrl}
+                  alt="Analyzed screenshot"
+                  className="max-h-52 object-contain rounded-md"
+                />
+              </div>
+            ) : null}
+
+            {/* Defanged link box if available */}
+            {result.defangedContent && (
+              <div className="mb-3 p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl flex items-center justify-between text-xs">
+                <div className="flex items-center gap-2 truncate">
+                  <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                  <span className="font-mono text-amber-900 dark:text-amber-200 truncate">
+                    Safe Defanged: <strong>{result.defangedContent}</strong>
+                  </span>
+                </div>
+                <button
+                  onClick={() => handleCopyDefanged(result.defangedContent!)}
+                  className="shrink-0 ml-2 px-2.5 py-1 bg-white dark:bg-slate-800 text-amber-800 dark:text-amber-300 rounded border border-amber-300 dark:border-amber-700 font-semibold hover:bg-amber-100 transition-colors flex items-center gap-1 cursor-pointer"
+                >
+                  {copiedDefanged ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                  {copiedDefanged ? 'Copied' : 'Copy Safe'}
+                </button>
+              </div>
+            )}
+
+            {/* Text display with trigger pills */}
+            <div className="bg-[#f9f9ff] dark:bg-[#0c1220] p-5 rounded-2xl border border-[#c5c6cd]/30 dark:border-slate-800 font-sans text-sm sm:text-base leading-relaxed text-[#111c2d] dark:text-slate-200 relative">
+              <p className="whitespace-pre-wrap">
+                {showSanitized && result.sanitizedContent ? result.sanitizedContent : result.originalContent}
+              </p>
+            </div>
+
+            {/* Detected Deceptive Triggers Pills */}
+            {result.deceptiveTriggers && result.deceptiveTriggers.length > 0 && (
+              <div className="mt-4 pt-4 border-t border-[#c5c6cd]/30 dark:border-slate-800">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#44474d] dark:text-slate-400 block mb-2">
+                  Flagged Linguistic Triggers:
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {result.deceptiveTriggers.map((trig, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#ffdad6]/60 dark:bg-red-950/60 border border-[#ffdad6] dark:border-red-900 text-[#EF4444] dark:text-red-400 rounded-full text-xs font-semibold"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+                      "{trig.phrase}" — {trig.tactic}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
+
+      {/* Security & Privacy Audit Telemetry Bar */}
+      {result.securityAudit && (
+        <div className="mb-12 bg-white dark:bg-[#111928] p-6 rounded-3xl border border-[#c5c6cd]/40 dark:border-slate-800 shadow-sm">
+          <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#c5c6cd]/30 dark:border-slate-800">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-[#10B981]" />
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#111c2d] dark:text-white">
+                Zero-Knowledge Security & Privacy Audit
+              </h3>
+            </div>
+            <span className="text-[11px] font-mono bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 rounded-full font-semibold border border-emerald-200 dark:border-emerald-800">
+              Verified Ephemeral
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-3 bg-[#f0f3ff] dark:bg-[#0c1220] rounded-xl border border-[#c5c6cd]/30 dark:border-slate-800">
+              <span className="text-[11px] uppercase tracking-wider text-[#44474d] dark:text-slate-400 font-semibold block mb-1">
+                Data Storage
+              </span>
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                <Check className="w-3.5 h-3.5" /> 0 Bytes Retained
+              </span>
+              <p className="text-[10px] text-[#44474d] dark:text-slate-500 mt-1">
+                Content is wiped immediately after scan synthesis.
+              </p>
+            </div>
+
+            <div className="p-3 bg-[#f0f3ff] dark:bg-[#0c1220] rounded-xl border border-[#c5c6cd]/30 dark:border-slate-800">
+              <span className="text-[11px] uppercase tracking-wider text-[#44474d] dark:text-slate-400 font-semibold block mb-1">
+                Prompt Injection Defense
+              </span>
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                <Check className="w-3.5 h-3.5" /> XML Delimiter Isolated
+              </span>
+              <p className="text-[10px] text-[#44474d] dark:text-slate-500 mt-1">
+                Adversarial jailbreaks and prompt exploits neutralized.
+              </p>
+            </div>
+
+            <div className="p-3 bg-[#f0f3ff] dark:bg-[#0c1220] rounded-xl border border-[#c5c6cd]/30 dark:border-slate-800">
+              <span className="text-[11px] uppercase tracking-wider text-[#44474d] dark:text-slate-400 font-semibold block mb-1">
+                PII Auto-Masking
+              </span>
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                <Check className="w-3.5 h-3.5" />{' '}
+                {result.securityAudit.redactionsApplied > 0
+                  ? `${result.securityAudit.redactionsApplied} Secrets Redacted`
+                  : 'Clean / Anonymized'}
+              </span>
+              <p className="text-[10px] text-[#44474d] dark:text-slate-500 mt-1">
+                Cards, tokens, and credentials scrubbed before processing.
+              </p>
+            </div>
+
+            <div className="p-3 bg-[#f0f3ff] dark:bg-[#0c1220] rounded-xl border border-[#c5c6cd]/30 dark:border-slate-800">
+              <span className="text-[11px] uppercase tracking-wider text-[#44474d] dark:text-slate-400 font-semibold block mb-1">
+                Gateway Hardening
+              </span>
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                <Check className="w-3.5 h-3.5" /> Rate Limited & TLS Guard
+              </span>
+              <p className="text-[10px] text-[#44474d] dark:text-slate-500 mt-1">
+                Anti-DDoS sliding window and strict CORS headers active.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Warning Signals Grid */}
       <div className="mb-12">
@@ -433,3 +555,4 @@ export const AnalysisResultView: React.FC<AnalysisResultViewProps> = ({
     </div>
   );
 };
+

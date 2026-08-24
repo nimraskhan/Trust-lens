@@ -23,6 +23,15 @@ export interface DeceptiveTrigger {
   severity?: SeverityLevel;
 }
 
+export interface SecurityAudit {
+  rateLimitRemaining?: number;
+  encryptionStandard: string;
+  zeroKnowledge: boolean;
+  piiRedactionActive: boolean;
+  quarantineActive: boolean;
+  promptInjectionDefense: boolean;
+}
+
 export interface ScanResult {
   id: string;
   title: string;
@@ -32,6 +41,12 @@ export interface ScanResult {
   confidence: 'High' | 'Moderate' | 'Low';
   summary: string;
   originalContent: string;
+  sanitizedContent?: string;
+  piiRedacted?: boolean;
+  redactedItemsCount?: number;
+  defangedUrl?: string;
+  promptInjectionDetected?: boolean;
+  securityAudit?: SecurityAudit;
   analyzedAt: string;
   type: ScanType;
   warningSignals: WarningSignal[];
